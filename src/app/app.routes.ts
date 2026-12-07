@@ -101,6 +101,14 @@ export const routes: Routes = [
       ),
     canActivate: [jwtGuard],
   },
+  {
+    path: 'items/:id/history',
+    loadComponent: () =>
+      import('@myrmidon/cadmus-ui-history').then(
+        (module) => module.ItemHistoryPageComponent,
+      ),
+    canActivate: [jwtGuard],
+  },
   // cadmus - thesauri
   {
     path: 'thesauri/:id',
@@ -131,24 +139,33 @@ export const routes: Routes = [
   {
     path: 'items/:iid/general',
     loadChildren: () =>
-      import('@myrmidon/cadmus-part-general-pg').then(
-        (module) => module.CADMUS_PART_GENERAL_PG_ROUTES,
+      Promise.all([
+        import('@myrmidon/cadmus-part-general-pg'),
+        import('@myrmidon/cadmus-ui-history'),
+      ]).then(([module, history]) =>
+        history.withHistoryRoutes(module.CADMUS_PART_GENERAL_PG_ROUTES),
       ),
     canActivate: [jwtGuard],
   },
   {
     path: 'items/:iid/philology',
     loadChildren: () =>
-      import('@myrmidon/cadmus-part-philology-pg').then(
-        (module) => module.CADMUS_PART_PHILOLOGY_PG_ROUTES,
+      Promise.all([
+        import('@myrmidon/cadmus-part-philology-pg'),
+        import('@myrmidon/cadmus-ui-history'),
+      ]).then(([module, history]) =>
+        history.withHistoryRoutes(module.CADMUS_PART_PHILOLOGY_PG_ROUTES),
       ),
     canActivate: [jwtGuard],
   },
   {
     path: 'items/:iid/chgc',
     loadChildren: () =>
-      import('@myrmidon/cadmus-part-chgc-pg').then(
-        (module) => module.CADMUS_PART_CHGC_PG_ROUTES,
+      Promise.all([
+        import('@myrmidon/cadmus-part-chgc-pg'),
+        import('@myrmidon/cadmus-ui-history'),
+      ]).then(([module, history]) =>
+        history.withHistoryRoutes(module.CADMUS_PART_CHGC_PG_ROUTES),
       ),
     canActivate: [jwtGuard],
   },
@@ -167,6 +184,33 @@ export const routes: Routes = [
     loadChildren: () =>
       import('@myrmidon/cadmus-preview-pg').then(
         (module) => module.CADMUS_PART_PREVIEW_PG_ROUTES,
+      ),
+    canActivate: [jwtGuard],
+  },
+  // cadmus - profile editor
+  {
+    path: 'profile',
+    loadChildren: () =>
+      import('@myrmidon/cadmus-profile-editor').then(
+        (module) => module.CADMUS_PROFILE_EDIT_ROUTES,
+      ),
+    canActivate: [jwtAdminGuard],
+  },
+  // cadmus - profile import
+  {
+    path: 'profile/import',
+    loadChildren: () =>
+      import('@myrmidon/cadmus-profile-import').then(
+        (module) => module.CADMUS_PROFILE_IMPORT_ROUTES,
+      ),
+    canActivate: [jwtAdminGuard],
+  },
+  // cadmus - profile view
+  {
+    path: 'facets/graph',
+    loadComponent: () =>
+      import('./facet-graph-page/facet-graph-page.component').then(
+        (module) => module.FacetGraphPageComponent,
       ),
     canActivate: [jwtGuard],
   },
