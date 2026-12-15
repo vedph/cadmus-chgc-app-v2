@@ -34,6 +34,7 @@ minimumReleaseAgeExclude:
   - '@myrmidon/cadmus-ui-flag-set@10.0.4'
   - '@myrmidon/cadmus-ui-note-set@12.0.5'
   - '@myrmidon/cadmus-ui@20.2.1'
+  - marked@18.4.2
 
 # zone.js is an optional peer of @angular/core, not used in this zoneless
 # workspace: do not hoist it, or the Vitest runner would try loading it

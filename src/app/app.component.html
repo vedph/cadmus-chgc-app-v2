@@ -58,6 +58,8 @@
 
     <span class="tb-fill-remaining-space"></span>
 
+    <!-- user -->
+    @if (user(); as user) {
     <!-- facets graph menu -->
     <button
       type="button"
@@ -68,9 +70,7 @@
       Facets
     </button>
 
-    <!-- user -->
-    @if (user(); as user) {
-      <div class="user">
+    <div class="user">
         <!-- indicators -->
         @if (galleryId(); as id) {
           <a

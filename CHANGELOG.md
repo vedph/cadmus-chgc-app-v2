@@ -1,5 +1,11 @@
 # History
 
+## 5.0.3
+
+- 2026-12-15:
+  - updated Angular and packages.
+  - improved nginx security.
+
 ## 5.0.2
 
 - 2026-11-25:
